@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RED BOX — Ball Haus Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #C8102E;
+      --red-dark: #8B0A1F;
+      --red-light: #E8394A;
+      --gold: #D4AC0D;
+      --gold-light: #F0CC30;
+      --black: #0A0A0A;
+      --off-white: #F5F0EB;
+      --mid: #2A2A2A;
+      --surface: #141414;
+      --muted: #888;
+      --border: #1e1e1e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--off-white);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    .rb-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 60px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(10,10,10,0.97);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      backdrop-filter: blur(8px);
+    }
+    .rb-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .rb-logo-box {
+      width: 36px;
+      height: 36px;
+      background: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .rb-logo-box span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 19px;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+    .rb-logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      letter-spacing: 2.5px;
+      color: var(--off-white);
+    }
+    .rb-nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      list-style: none;
+    }
+    .rb-nav-links a {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .rb-nav-links a:hover { color: var(--off-white); }
+    .rb-nav-cta {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 9px 20px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      transition: background 0.2s;
+      text-decoration: none;
+    }
+    .rb-nav-cta:hover { background: var(--red-light); }
+    .rb-hamburger { display: none; background: none; border: none; color: var(--off-white); font-size: 24px; cursor: pointer; }
+
+    /* ── TICKER ── */
+    .rb-ticker {
+      background: var(--red);
+      height: 38px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .rb-ticker-label {
+      background: var(--red-dark);
+      padding: 0 18px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: rgba(255,255,255,0.95);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .rb-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fff;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.8)} }
+    .rb-ticker-wrap { flex: 1; overflow: hidden; }
+    .rb-ticker-inner {
+      display: flex;
+      gap: 2.5rem;
+      white-space: nowrap;
+      animation: tickerScroll 24s linear infinite;
+      padding-left: 2rem;
+    }
+    @keyframes tickerScroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+    .rb-ticker-item {
+      font-size: 11.5px;
+      letter-spacing: 0.5px;
+      color: rgba(255,255,255,0.92);
+      font-weight: 500;
+    }
+    .rb-ticker-item strong { color: #FFE066; }
+    .rb-ticker-sep { color: rgba(255,255,255,0.35); }
+
+    /* ── HERO ── */
+    .rb-hero {
+      min-height: 520px;
+      background: var(--black);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 4rem 2.5rem;
+      gap: 3rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .rb-hero-diag {
+      position: absolute;
+      top: 0; right: 0;
+      width: 55%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent, transparent 28px,
+        rgba(200,16,46,0.045) 28px, rgba(200,16,46,0.045) 30px
+      );
+      pointer-events: none;
+    }
+    .rb-eyebrow {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1.1rem;
+      font-weight: 600;
+    }
+    .rb-hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 88px;
+      line-height: 0.92;
+      color: var(--off-white);
+      letter-spacing: 1px;
+      margin-bottom: 1.5rem;
+    }
+    .rb-hero h1 em { color: var(--red); font-style: normal; }
+    .rb-hero-copy {
+      font-size: 15px;
+      line-height: 1.75;
+      color: #aaa;
+      max-width: 420px;
+      margin-bottom: 2rem;
+    }
+    .rb-hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .rb-btn-primary {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      font-size: 11.5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 13px 28px;
+      cursor: pointer;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .rb-btn-primary:hover { background: var(--red-light); }
+    .rb-btn-outline {
+      background: transparent;
+      color: var(--off-white);
+      border: 1px solid #333;
+      font-size: 11.5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 13px 28px;
+      cursor: pointer;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s, color 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .rb-btn-outline:hover { border-color: #666; }
+
+    /* Hero stats */
+    .rb-hero-stats { display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 1; }
+    .rb-stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .rb-stat-card.hl { border-left: 3px solid var(--red); }
+    .rb-stat-card.gl { border-left: 3px solid var(--gold); }
+    .rb-stat-label { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+    .rb-stat-value { font-family: 'Bebas Neue', sans-serif; font-size: 34px; color: var(--off-white); line-height: 1; }
+    .rb-stat-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+    .rb-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .rb-badge.red { background: rgba(200,16,46,0.15); color: #E8394A; }
+    .rb-badge.live { background: rgba(34,197,94,0.1); color: #4ade80; display: flex; align-items: center; gap: 5px; }
+    .rb-badge.live::before { content:''; width:6px; height:6px; border-radius:50%; background:#4ade80; animation: pulse 1.5s infinite; }
+
+    /* ── SECTION BASE ── */
+    .rb-section { padding: 4rem 2.5rem; border-bottom: 1px solid var(--border); }
+    .rb-section-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--red); font-weight: 700; margin-bottom: 8px; }
+    .rb-section h2 { font-family: 'Bebas Neue', sans-serif; font-size: 48px; letter-spacing: 1px; color: var(--off-white); margin-bottom: 8px; line-height: 1; }
+    .rb-section-sub { font-size: 14.5px; color: var(--muted); max-width: 520px; line-height: 1.75; margin-bottom: 2.5rem; }
+
+    /* ── HOW IT WORKS ── */
+    .rb-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .rb-step { background: var(--black); padding: 2rem 1.5rem; }
+    .rb-step-icon {
+      width: 40px; height: 40px;
+      background: rgba(200,16,46,0.1);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+      color: var(--red);
+      font-size: 20px;
+    }
+    .rb-step-num { font-family: 'Bebas Neue', sans-serif; font-size: 52px; color: #1e1e1e; line-height: 1; margin-bottom: 8px; }
+    .rb-step-title { font-size: 14px; font-weight: 600; color: var(--off-white); margin-bottom: 8px; letter-spacing: 0.2px; }
+    .rb-step p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+    /* ── CATALOGUE ── */
+    .rb-filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.75rem; }
+    .rb-pill {
+      font-size: 10.5px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border: 1px solid #333;
+      color: var(--muted);
+      cursor: pointer;
+      background: transparent;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .rb-pill.active, .rb-pill:hover { border-color: var(--red); color: var(--off-white); background: rgba(200,16,46,0.08); }
+
+    .rb-catalogue {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .rb-product {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
+      display: flex;
+      flex-direction: column;
+    }
+    .rb-product:hover { border-color: var(--red); transform: translateY(-2px); }
+    .rb-product-img {
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .rb-product-body { padding: 1rem; flex: 1; display: flex; flex-direction: column; }
+    .rb-product-cat { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .rb-product-name { font-size: 14px; font-weight: 600; color: var(--off-white); margin-bottom: 3px; }
+    .rb-product-partner { font-size: 12px; color: var(--muted); margin-bottom: auto; padding-bottom: 12px; }
+    .rb-product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .rb-product-price { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--off-white); }
+    .rb-commission-tag {
+      font-size: 10.5px;
+      padding: 3px 9px;
+      background: rgba(212,172,13,0.1);
+      color: var(--gold);
+      letter-spacing: 0.5px;
+      font-weight: 700;
+    }
+
+    /* ── COMMUNITY ── */
+    .rb-members {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+    .rb-member {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.25rem 1rem;
+      text-align: center;
+    }
+    .rb-member-avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      color: #fff;
+      margin: 0 auto 10px;
+    }
+    .rb-member-name { font-size: 13.5px; font-weight: 600; color: var(--off-white); margin-bottom: 2px; }
+    .rb-member-rank { font-size: 10px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+    .rb-member-earned { font-size: 14px; color: var(--gold); font-weight: 700; }
+
+    .rb-bonus-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      padding: 1rem 1.25rem;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .rb-bonus-strip strong { color: var(--off-white); }
+
+    /* ── BALL HAUS BIZ ── */
+    .rb-biz-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    .rb-biz-features { display: flex; flex-direction: column; gap: 14px; }
+    .rb-biz-feature {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 1.1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--red);
+    }
+    .rb-biz-icon { color: var(--red); font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+    .rb-biz-feature-title { font-size: 13.5px; font-weight: 600; color: var(--off-white); margin-bottom: 4px; }
+    .rb-biz-feature p { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+    .rb-sponsor-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.75rem;
+    }
+    .rb-sponsor-panel h3 { font-family: 'Bebas Neue', sans-serif; font-size: 30px; color: var(--off-white); margin-bottom: 5px; }
+    .rb-sponsor-panel > p { font-size: 13px; color: var(--muted); margin-bottom: 1.5rem; line-height: 1.6; }
+    .rb-metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .rb-metric {
+      background: var(--black);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+    .rb-metric-l { font-size: 10px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 5px; }
+    .rb-metric-v { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--off-white); }
+    .rb-metric-v.gold { color: var(--gold); }
+
+    /* ── JOIN BANNER ── */
+    .rb-join-banner {
+      background: var(--red);
+      padding: 3rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .rb-join-banner h2 { font-family: 'Bebas Neue', sans-serif; font-size: 42px; color: #fff; line-height: 1; margin-bottom: 4px; }
+    .rb-join-banner p { font-size: 14px; color: rgba(255,255,255,0.82); max-width: 380px; line-height: 1.6; }
+    .rb-btn-white {
+      background: #fff;
+      color: var(--red);
+      border: none;
+      font-size: 11.5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 14px 30px;
+      cursor: pointer;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+    .rb-btn-white:hover { background: rgba(255,255,255,0.9); }
+
+    /* ── FOOTER ── */
+    .rb-footer {
+      padding: 2rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .rb-footer-copy { font-size: 12px; color: var(--muted); }
+    .rb-footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .rb-footer-links a { font-size: 11px; color: var(--muted); text-decoration: none; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; }
+    .rb-footer-links a:hover { color: var(--off-white); }
+
+    /* ── MODAL ── */
+    .rb-modal-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 500;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .rb-modal-overlay.open { display: flex; }
+    .rb-modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--red);
+      padding: 2rem;
+      max-width: 500px;
+      width: 100%;
+      position: relative;
+    }
+    .rb-modal-close {
+      position: absolute; top: 1rem; right: 1rem;
+      background: none; border: none; color: var(--muted);
+      font-size: 22px; cursor: pointer; transition: color 0.2s;
+    }
+    .rb-modal-close:hover { color: var(--off-white); }
+    .rb-modal h3 { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--off-white); margin-bottom: 4px; }
+    .rb-modal-sub { font-size: 12px; color: var(--muted); margin-bottom: 1.5rem; }
+    .rb-form-group { margin-bottom: 1rem; }
+    .rb-form-group label { display: block; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .rb-form-group input, .rb-form-group select {
+      width: 100%;
+      background: var(--black);
+      border: 1px solid #333;
+      color: var(--off-white);
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .rb-form-group input:focus, .rb-form-group select:focus { border-color: var(--red); }
+    .rb-form-group select option { background: var(--black); }
+    .rb-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .rb-form-submit {
+      width: 100%;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 13px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: background 0.2s;
+    }
+    .rb-form-submit:hover { background: var(--red-light); }
+    .rb-success-msg { display: none; text-align: center; padding: 1.5rem 0; }
+    .rb-success-msg .rb-success-icon { font-size: 40px; color: #4ade80; margin-bottom: 1rem; }
+    .rb-success-msg h4 { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--off-white); margin-bottom: 6px; }
+    .rb-success-msg p { font-size: 13px; color: var(--muted); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .rb-hero { grid-template-columns: 1fr; min-height: unset; }
+      .rb-hero h1 { font-size: 64px; }
+      .rb-hero-bg { width: 100%; opacity: 0.4; }
+      .rb-steps { grid-template-columns: 1fr; }
+      .rb-catalogue { grid-template-columns: repeat(2, 1fr); }
+      .rb-members { grid-template-columns: repeat(2, 1fr); }
+      .rb-biz-grid { grid-template-columns: 1fr; }
+      .rb-nav-links { display: none; }
+      .rb-hamburger { display: block; }
+      .rb-join-banner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 560px) {
+      .rb-nav { padding: 0 1.25rem; }
+      .rb-section { padding: 3rem 1.25rem; }
+      .rb-hero { padding: 3rem 1.25rem; }
+      .rb-hero h1 { font-size: 54px; }
+      .rb-catalogue { grid-template-columns: 1fr; }
+      .rb-members { grid-template-columns: 1fr 1fr; }
+      .rb-metrics-grid { grid-template-columns: 1fr; }
+      .rb-form-row { grid-template-columns: 1fr; }
+      .rb-footer { flex-direction: column; align-items: flex-start; }
+      .rb-join-banner { padding: 2rem 1.25rem; }
+    }
+
+    /* ── MOBILE NAV ── */
+    .rb-mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 60px;
+      z-index: 190;
+    }
+    .rb-mobile-nav.open { display: flex; }
+    .rb-mobile-nav a {
+      padding: 1rem 1.5rem;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.2s;
+    }
+    .rb-mobile-nav a:hover { color: var(--off-white); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="rb-nav">
+  <a href="#" class="rb-logo">
+    <div class="rb-logo-box"><span>RB</span></div>
+    <span class="rb-logo-text">RED BOX</span>
+  </a>
+  <ul class="rb-nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#catalogue">Catalogue</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="#biz">Ball Haus Biz</a></li>
+  </ul>
+  <button class="rb-hamburger" id="hamburger" aria-label="Open menu">
+    <i class="ti ti-menu-2"></i>
+  </button>
+  <button class="rb-nav-cta" onclick="openModal()">Join the Club</button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="rb-mobile-nav" id="mobile-nav">
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#catalogue" onclick="closeMobileNav()">Catalogue</a>
+  <a href="#community" onclick="closeMobileNav()">Community</a>
+  <a href="#biz" onclick="closeMobileNav()">Ball Haus Biz</a>
+</div>
+
+<!-- TICKER -->
+<div class="rb-ticker">
+  <div class="rb-ticker-label">
+    <div class="rb-live-dot"></div>
+    Live Sales
+  </div>
+  <div class="rb-ticker-wrap">
+    <div class="rb-ticker-inner" id="ticker-inner"></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="rb-hero" id="about">
+  <div class="rb-hero-diag"></div>
+  <div style="position:relative; z-index:1;">
+    <div class="rb-eyebrow">Ball Haus Club · Nairobi</div>
+    <h1>SELL.<br>EARN.<br><em>WIN.</em></h1>
+    <p class="rb-hero-copy">RED BOX is where sales becomes sport. Join a community of ambitious people who earn real commissions on partner products — while sharpening the confidence, persuasion, and hustle that opens every door.</p>
+    <div class="rb-hero-actions">
+      <button class="rb-btn-primary" onclick="openModal()">Start Earning &rarr;</button>
+      <a href="#catalogue" class="rb-btn-outline">Browse Catalogue</a>
+    </div>
+  </div>
+  <div class="rb-hero-stats">
+    <div class="rb-stat-card hl">
+      <div>
+        <div class="rb-stat-label">Total commissions paid out</div>
+        <div class="rb-stat-value" id="payout-counter">KSh 0</div>
+        <div class="rb-stat-sub">across all members &middot; this month</div>
+      </div>
+      <div class="rb-badge live">LIVE</div>
+    </div>
+    <div class="rb-stat-card">
+      <div>
+        <div class="rb-stat-label">Active members</div>
+        <div class="rb-stat-value">247</div>
+      </div>
+      <div class="rb-badge red">+18 this week</div>
+    </div>
+    <div class="rb-stat-card gl">
+      <div>
+        <div class="rb-stat-label">Catalogue products</div>
+        <div class="rb-stat-value">38</div>
+        <div class="rb-stat-sub">from 12 partners &middot; all commissionable</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="rb-section">
+  <div class="rb-section-label">How it works</div>
+  <h2>Your Playbook</h2>
+  <p class="rb-section-sub">Three moves. No experience required. Just the drive to pitch, sell, and collect.</p>
+  <div class="rb-steps">
+    <div class="rb-step">
+      <div class="rb-step-icon"><i class="ti ti-user-plus"></i></div>
+      <div class="rb-step-num">01</div>
+      <div class="rb-step-title">Join the club</div>
+      <p>Sign up as a RED BOX member. You get access to the product catalogue, training materials, and the community pitch board.</p>
+    </div>
+    <div class="rb-step">
+      <div class="rb-step-icon"><i class="ti ti-package"></i></div>
+      <div class="rb-step-num">02</div>
+      <div class="rb-step-title">Pick your products</div>
+      <p>Browse the catalogue from Ball Haus Biz partner brands — sports gear, fan experiences, energy drinks, apparel, and more.</p>
+    </div>
+    <div class="rb-step">
+      <div class="rb-step-icon"><i class="ti ti-coin"></i></div>
+      <div class="rb-step-num">03</div>
+      <div class="rb-step-title">Sell and earn</div>
+      <p>Every sale you close earns you a commission. Track your earnings in real time and level up your rank on the leaderboard.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOGUE -->
+<section class="rb-section" id="catalogue">
+  <div class="rb-section-label">Partner Catalogue</div>
+  <h2>Products to Sell</h2>
+  <p class="rb-section-sub">All products are sourced through Ball Haus Biz partnerships with verified football sponsors. Every listing has a fixed commission rate.</p>
+  <div class="rb-filter-row" id="filter-row">
+    <button class="rb-pill active" data-cat="all">All</button>
+    <button class="rb-pill" data-cat="gear">Sports Gear</button>
+    <button class="rb-pill" data-cat="fan">Fan Experience</button>
+    <button class="rb-pill" data-cat="nutrition">Nutrition</button>
+    <button class="rb-pill" data-cat="apparel">Apparel</button>
+  </div>
+  <div class="rb-catalogue" id="catalogue-grid"></div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="rb-section" id="community">
+  <div class="rb-section-label">Community</div>
+  <h2>Top Earners This Month</h2>
+  <p class="rb-section-sub">Real people. Real commissions. The leaderboard updates weekly — who's on top next week is entirely up to you.</p>
+  <div class="rb-members">
+    <div class="rb-member">
+      <div class="rb-member-avatar" style="background:var(--red);">AK</div>
+      <div class="rb-member-name">Amara Kimani</div>
+      <div class="rb-member-rank">Gold Closer</div>
+      <div class="rb-member-earned">KSh 28,400</div>
+    </div>
+    <div class="rb-member">
+      <div class="rb-member-avatar" style="background:#2a2a2a; border:1px solid #333;">JM</div>
+      <div class="rb-member-name">James Mwangi</div>
+      <div class="rb-member-rank">Silver Closer</div>
+      <div class="rb-member-earned">KSh 19,750</div>
+    </div>
+    <div class="rb-member">
+      <div class="rb-member-avatar" style="background:#2a2a2a; border:1px solid #333;">FA</div>
+      <div class="rb-member-name">Fatima Abdi</div>
+      <div class="rb-member-rank">Silver Closer</div>
+      <div class="rb-member-earned">KSh 16,200</div>
+    </div>
+    <div class="rb-member">
+      <div class="rb-member-avatar" style="background:#2a2a2a; border:1px solid #333;">BO</div>
+      <div class="rb-member-name">Brian Otieno</div>
+      <div class="rb-member-rank">Rising Star</div>
+      <div class="rb-member-earned">KSh 12,080</div>
+    </div>
+  </div>
+  <div class="rb-bonus-strip">
+    🏆 <strong>Top closer bonus:</strong> Each month's #1 earner receives a KSh 5,000 RED BOX bonus payout and a featured spotlight on the Ball Haus Biz partner page.
+  </div>
+</section>
+
+<!-- BALL HAUS BIZ -->
+<section class="rb-section" id="biz">
+  <div class="rb-section-label">Ball Haus Biz</div>
+  <h2>For Sponsors &amp; Partners</h2>
+  <p class="rb-section-sub">The corporate bridge that makes RED BOX possible. Football sponsors get real, verifiable results from a motivated sales community — not just impressions.</p>
+  <div class="rb-biz-grid">
+    <div class="rb-biz-features">
+      <div class="rb-biz-feature">
+        <i class="ti ti-chart-line rb-biz-icon"></i>
+        <div>
+          <div class="rb-biz-feature-title">Verified sales data</div>
+          <p>Every commission transaction is traceable. Sponsors see exactly how many units moved, when, and through which channels — no black-box metrics.</p>
+        </div>
+      </div>
+      <div class="rb-biz-feature">
+        <i class="ti ti-users rb-biz-icon"></i>
+        <div>
+          <div class="rb-biz-feature-title">Human-powered distribution</div>
+          <p>RED BOX members are real community advocates. They sell through genuine relationships inside the football community — not ad placements.</p>
+        </div>
+      </div>
+      <div class="rb-biz-feature">
+        <i class="ti ti-report-money rb-biz-icon"></i>
+        <div>
+          <div class="rb-biz-feature-title">Performance-based pricing</div>
+          <p>Sponsors only pay commission on products sold. No guaranteed minimums, no wasted budget — results-driven from day one.</p>
+        </div>
+      </div>
+      <button class="rb-btn-outline" style="align-self:flex-start;" onclick="openModal('sponsor')">Partner With Us &rarr;</button>
+    </div>
+    <div class="rb-sponsor-panel">
+      <h3>Sponsor Dashboard Preview</h3>
+      <p>Sample metrics from an active Ball Haus Biz collaboration.</p>
+      <div class="rb-metrics-grid">
+        <div class="rb-metric"><div class="rb-metric-l">Units sold</div><div class="rb-metric-v gold">1,204</div></div>
+        <div class="rb-metric"><div class="rb-metric-l">Revenue generated</div><div class="rb-metric-v">KSh 481K</div></div>
+        <div class="rb-metric"><div class="rb-metric-l">Active sellers</div><div class="rb-metric-v">63</div></div>
+        <div class="rb-metric"><div class="rb-metric-l">Avg. conversion rate</div><div class="rb-metric-v gold">34%</div></div>
+        <div class="rb-metric"><div class="rb-metric-l">Campaign duration</div><div class="rb-metric-v">6 wks</div></div>
+        <div class="rb-metric"><div class="rb-metric-l">Commissions paid</div><div class="rb-metric-v">KSh 72K</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN BANNER -->
+<div class="rb-join-banner">
+  <div>
+    <h2>Ready to step into the box?</h2>
+    <p>Join 247 members already earning through football culture. No experience needed — just ambition.</p>
+  </div>
+  <button class="rb-btn-white" onclick="openModal()">Join RED BOX Today</button>
+</div>
+
+<!-- FOOTER -->
+<footer class="rb-footer">
+  <a href="#" class="rb-logo">
+    <div class="rb-logo-box"><span>RB</span></div>
+    <span class="rb-logo-text">RED BOX</span>
+  </a>
+  <span class="rb-footer-copy">A Ball Haus Club &middot; Powered by Ball Haus Biz partnerships</span>
+  <div class="rb-footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+
+<!-- JOIN MODAL -->
+<div class="rb-modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="rb-modal" id="modal-box">
+    <button class="rb-modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+
+    <!-- MEMBER FORM -->
+    <div id="member-form">
+      <h3>Join RED BOX</h3>
+      <p class="rb-modal-sub">Become a member and start earning commissions today.</p>
+      <div class="rb-form-row">
+        <div class="rb-form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="e.g. Amara" />
+        </div>
+        <div class="rb-form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="e.g. Kimani" />
+        </div>
+      </div>
+      <div class="rb-form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@example.com" />
+      </div>
+      <div class="rb-form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+254 700 000 000" />
+      </div>
+      <div class="rb-form-group">
+        <label>What excites you most?</label>
+        <select>
+          <option value="">Select one…</option>
+          <option>Earning commissions</option>
+          <option>Building sales skills</option>
+          <option>The football community</option>
+          <option>All of the above</option>
+        </select>
+      </div>
+      <button class="rb-form-submit" onclick="submitForm()">Activate My Membership &rarr;</button>
+    </div>
+
+    <!-- SPONSOR FORM -->
+    <div id="sponsor-form" style="display:none;">
+      <h3>Partner With Us</h3>
+      <p class="rb-modal-sub">List your products on the RED BOX catalogue via Ball Haus Biz.</p>
+      <div class="rb-form-group">
+        <label>Company Name</label>
+        <input type="text" placeholder="e.g. GoalZone Drinks Ltd" />
+      </div>
+      <div class="rb-form-group">
+        <label>Contact Person</label>
+        <input type="text" placeholder="Full name" />
+      </div>
+      <div class="rb-form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="partnerships@yourcompany.com" />
+      </div>
+      <div class="rb-form-group">
+        <label>Product Category</label>
+        <select>
+          <option value="">Select one…</option>
+          <option>Sports Gear</option>
+          <option>Nutrition & Drinks</option>
+          <option>Fan Experience</option>
+          <option>Apparel & Merchandise</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <button class="rb-form-submit" onclick="submitForm()">Request Partnership Call &rarr;</button>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="rb-success-msg" id="success-msg">
+      <div class="rb-success-icon"><i class="ti ti-circle-check-filled"></i></div>
+      <h4>You're in!</h4>
+      <p id="success-text">Welcome to RED BOX. Our team will be in touch within 24 hours to get you started.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ── TICKER ── */
+  const tickerItems = [
+    'Amara K. earned <strong>KSh 3,200</strong> on SPORTMASTER KIT',
+    'James M. closed a deal on STADIUM ENERGY DRINK',
+    'Fatima A. earned <strong>KSh 1,850</strong> on FANWEAR PACK',
+    'Team East scored 4 sales this week 🏆',
+    'New partner: KASARANI BOOTS CO. now on the catalogue',
+    'Brian O. earned <strong>KSh 5,400</strong> on MATCH TICKET BUNDLE',
+    'Leila N. earned <strong>KSh 2,100</strong> on TRAINING GRIP BOOTS',
+    'RED BOX hit 247 active members this week!',
+  ];
+  const ticker = document.getElementById('ticker-inner');
+  const doubled = [...tickerItems, ...tickerItems];
+  ticker.innerHTML = doubled.map((t, i) =>
+    `<span class="rb-ticker-item">${t}</span>${i < doubled.length - 1 ? '<span class="rb-ticker-sep">&bull;</span>' : ''}`
+  ).join('');
+
+  /* ── PAYOUT COUNTER ── */
+  const target = 312450;
+  let count = 0;
+  const el = document.getElementById('payout-counter');
+  const step = Math.ceil(target / 90);
+  const timer = setInterval(() => {
+    count = Math.min(count + step, target);
+    el.textContent = 'KSh ' + count.toLocaleString();
+    if (count >= target) clearInterval(timer);
+  }, 25);
+
+  /* ── CATALOGUE ── */
+  const products = [
+    { cat:'gear',      icon:'⚽', name:'Sportmaster Pro Kit',        partner:'Sportmaster Kenya',  price:'KSh 4,500', comm:'12% comm', bg:'#120508' },
+    { cat:'nutrition', icon:'🥤', name:'Stadium Energy Pack (×12)',  partner:'GoalZone Drinks',    price:'KSh 2,800', comm:'15% comm', bg:'#050f05' },
+    { cat:'fan',       icon:'🎟️', name:'Match Day Bundle',           partner:'KPL Experiences',    price:'KSh 6,200', comm:'10% comm', bg:'#05050f' },
+    { cat:'apparel',   icon:'👕', name:'Fanwear Collection Pack',    partner:'Kasarani Boots Co.', price:'KSh 3,300', comm:'18% comm', bg:'#0c0c04' },
+    { cat:'gear',      icon:'🏃', name:'Training Grip Boots',        partner:'Kasarani Boots Co.', price:'KSh 7,800', comm:'14% comm', bg:'#120508' },
+    { cat:'fan',       icon:'📸', name:'VIP Tunnel Access Pass',     partner:'KPL Experiences',    price:'KSh 9,500', comm:'8% comm',  bg:'#05050f' },
+    { cat:'nutrition', icon:'🍊', name:'Match-Day Recovery Shots',   partner:'GoalZone Drinks',    price:'KSh 1,600', comm:'20% comm', bg:'#0f0a03' },
+    { cat:'apparel',   icon:'🧢', name:'Ball Haus Cap & Tee Bundle', partner:'RED BOX Originals',  price:'KSh 2,200', comm:'22% comm', bg:'#0c0c04' },
+    { cat:'gear',      icon:'🥅', name:'Goalkeeper Glove Pro',       partner:'Sportmaster Kenya',  price:'KSh 5,100', comm:'11% comm', bg:'#120508' },
+  ];
+
+  function renderCatalogue(filter) {
+    const grid = document.getElementById('catalogue-grid');
+    const list = filter === 'all' ? products : products.filter(p => p.cat === filter);
+    grid.innerHTML = list.map(p => `
+      <div class="rb-product">
+        <div class="rb-product-img" style="background:${p.bg}">${p.icon}</div>
+        <div class="rb-product-body">
+          <div class="rb-product-cat">${p.cat}</div>
+          <div class="rb-product-name">${p.name}</div>
+          <div class="rb-product-partner">by ${p.partner}</div>
+          <div class="rb-product-footer">
+            <div class="rb-product-price">${p.price}</div>
+            <div class="rb-commission-tag">${p.comm}</div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  renderCatalogue('all');
+
+  document.getElementById('filter-row').addEventListener('click', e => {
+    const btn = e.target.closest('.rb-pill');
+    if (!btn) return;
+    document.querySelectorAll('.rb-pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    renderCatalogue(btn.dataset.cat);
+  });
+
+  /* ── MODAL ── */
+  function openModal(type) {
+    document.getElementById('modal-overlay').classList.add('open');
+    document.getElementById('member-form').style.display = (type === 'sponsor') ? 'none' : 'block';
+    document.getElementById('sponsor-form').style.display = (type === 'sponsor') ? 'block' : 'none';
+    document.getElementById('success-msg').style.display = 'none';
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('modal-overlay')) closeModal();
+  }
+  function submitForm() {
+    document.getElementById('member-form').style.display = 'none';
+    document.getElementById('sponsor-form').style.display = 'none';
+    const msg = document.getElementById('success-msg');
+    msg.style.display = 'block';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  /* ── MOBILE NAV ── */
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobile-nav').classList.toggle('open');
+  });
+  function closeMobileNav() {
+    document.getElementById('mobile-nav').classList.remove('open');
+  }
+</script>
+</body>
+</html>
